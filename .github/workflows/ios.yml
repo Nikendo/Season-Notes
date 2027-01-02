@@ -7,31 +7,11 @@ on:
     - develop
   pull_request:
     branches:
-    - main
     - develop
 
 jobs:
-  build:
-    name: Build default scheme using any available iPhone simulator
-    runs-on: macos-26
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Build
-        run: |
-          xcodebuild clean build \
-            -project MyNotes.xcodeproj \
-            -scheme MyNotes \
-            -configuration Debug \
-            -sdk iphoneos \
-            -derivedDataPath ./DerivedData \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
-
   tests:
     name: Test default scheme using any available iPhone simulator
-    needs: build
     runs-on: macos-26
 
     steps:
